@@ -756,7 +756,7 @@
 <body>
 
 <!-- ============= NAV ============= -->
-<div class="bf-bar" id="bf-bar"><div class="bf-inner"><span><b>Black Antecipada:</b> 30% OFF na assinatura até 27/11</span><span class="bf-code">cupom <code id="bf-code">BLACKF30</code><button type="button" id="bf-copy" data-event="click_bf_copy">Copiar</button></span><span class="bf-timer" id="bf-timer"></span></div></div>
+<div class="bf-bar" id="bf-bar"><div class="bf-inner"><span><b>Black Antecipada:</b> 30% OFF já aplicado no preço · até 27/11</span><span class="bf-timer" id="bf-timer"></span></div></div>
 <header class="nav">
   <div class="container nav-inner">
     <a class="brand" href="#top">
@@ -1236,7 +1236,7 @@
         <div class="plan-inner">
           <div class="plan-col-price">
             <div class="tier">Anestesia Questões</div>
-            <div class="bf-tag" id="bf-tag" hidden>Black Antecipada · 30% OFF com BLACKF30</div>
+            <div class="bf-tag" id="bf-tag" hidden>Black Antecipada · 30% OFF já aplicado</div>
             <h3>Preparação completa</h3>
             <p class="summary">Para residentes, candidatos ao TEA e ao TSA e anestesiologistas que querem estudar com direção.</p>
             <div class="price-row">
@@ -1602,12 +1602,10 @@
       var bar = document.getElementById("bf-bar"); if (bar) bar.classList.add("on");
       var tag = document.getElementById("bf-tag"); if (tag) tag.hidden = false;
       var amt = document.getElementById("plan-amount"); if (amt) amt.innerHTML = '<span class="bf-old">87,33</span>61,13';
-      var inst = document.getElementById("plan-install"); if (inst) inst.textContent = "ou R$ 733,60 à vista no Pix · com o cupom BLACKF30 no checkout";
-      document.querySelectorAll(".sticky-cta .sc-price strong").forEach(function (el) { el.textContent = "12× R$ 61,13 com BLACKF30"; });
+      var inst = document.getElementById("plan-install"); if (inst) inst.textContent = "ou R$ 733,60 à vista no Pix · desconto já aplicado no checkout";
+      document.querySelectorAll(".sticky-cta .sc-price strong").forEach(function (el) { el.textContent = "12× R$ 61,13 sem juros"; });
       document.querySelectorAll(".sticky-cta .sc-price span").forEach(function (el) { el.textContent = "ou R$ 733,60 à vista · até 27/11"; });
-      var btn = document.getElementById("bf-copy"); if (btn) btn.addEventListener("click", function () {
-        try { navigator.clipboard.writeText("BLACKF30"); btn.textContent = "Copiado!"; setTimeout(function () { btn.textContent = "Copiar"; }, 2000); } catch (e) {}
-      });
+      var fin = document.querySelector('[data-event="click_cta_final"]'); if (fin) fin.textContent = "Assinar agora · 12× R$ 61,13 sem juros";
       var t = document.getElementById("bf-timer");
       function tick() { var d = END - new Date(); if (d <= 0) { bar.classList.remove("on"); return; } var h = Math.floor(d/36e5), m = Math.floor(d%36e5/6e4), s2 = Math.floor(d%6e4/1e3); var days = Math.floor(h/24); t.textContent = (days > 0 ? days + "d " : "") + String(h%24).padStart(2,"0") + ":" + String(m).padStart(2,"0") + ":" + String(s2).padStart(2,"0") + " para acabar"; }
       if (t) { tick(); setInterval(tick, 1000); }
